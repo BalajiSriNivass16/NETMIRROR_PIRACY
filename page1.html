@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Page 1</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("assets/bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: customFont, Arial, sans-serif;
+      color: white;
+    }
+
+    @font-face {
+      font-family: 'customFont';
+      src: url('assets/font.ttf') format('truetype');
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    header img {
+      width: 60px;
+      height: auto;
+      margin-right: 10px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: white;
+      text-shadow: 2px 2px 0 black;
+    }
+
+    .search-bar {
+      margin: 20px auto;
+      width: 300px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      padding: 8px;
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid #333;
+    }
+
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .movie {
+      text-align: center;
+    }
+
+    .movie img {
+      width: 100%;
+      max-width: 200px;
+      border: 2px solid black;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .movie img:hover {
+      transform: scale(1.05);
+    }
+
+    .movie p {
+      margin-top: 8px;
+      font-size: 18px;
+      color: white;
+      text-shadow: 2px 2px 0 black;
+    }
+
+    #player {
+      display: none;
+      text-align: center;
+      margin: 20px;
+    }
+
+    #player video {
+      width: 80%;
+      max-width: 900px;
+      border: 2px solid white;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: rgb(1, 1, 1);
+      text-shadow: 1px 1px 0 #ffffff;
+    }
+
+    .pagination {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .pagination a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="assets/logo.png" alt="Logo">
+    <h1>NETMIRROR SERIES TAMIL</h1>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍 Search movies..." onkeyup="searchMovies()">
+  </div>
+
+  <div class="movies">
+    <div class="movie">
+      <img src="assets/poster1.jpg" alt="Movie 1" onclick="playMovie('movie1')">
+      <p class="movie-title" id="movie1">SQUID GAME S01</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster1.jpg" alt="Movie 2" onclick="playMovie('movie2')">
+      <p class="movie-title" id="movie2">SQUID GAME S02</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster1.jpg" alt="Movie 3" onclick="playMovie('movie3')">
+      <p class="movie-title" id="movie3">SQUID GAME S03</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster2.jpg" alt="Movie 4" onclick="playMovie('movie4')">
+      <p class="movie-title" id="movie4">WEDNESDAY S01</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster2.jpg" alt="Movie 5" onclick="playMovie('movie5')">
+      <p class="movie-title" id="movie5">WEDNESDAY S02</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster3.jpg" alt="Movie 6" onclick="playMovie('movie6')">
+      <p class="movie-title" id="movie6">MOONKNIGHT S01</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster4.jpg" alt="Movie 7" onclick="playMovie('movie7')">
+      <p class="movie-title" id="movie7">THE BOYS S01</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster4.jpg" alt="Movie 8" onclick="playMovie('movie8')">
+      <p class="movie-title" id="movie8">THE BOYS S02</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster4.jpg" alt="Movie 9" onclick="playMovie('movie9')">
+      <p class="movie-title" id="movie9">THE BOYS S03</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster4.jpg" alt="Movie 10" onclick="playMovie('movie10')">
+      <p class="movie-title" id="movie10">THE BOYS S04</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster5.jpg" alt="Movie 11" onclick="playMovie('movie11')">
+      <p class="movie-title" id="movie11">MONEY HEIST S01</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster5.jpg" alt="Movie 12" onclick="playMovie('movie12')">
+      <p class="movie-title" id="movie12">MONEY HEIST S02</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster5.jpg" alt="Movie 13" onclick="playMovie('movie13')">
+      <p class="movie-title" id="movie13">MONEY HEIST S03</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster5.jpg" alt="Movie 14" onclick="playMovie('movie14')">
+      <p class="movie-title" id="movie14">MONEY HEIST S04</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster5.jpg" alt="Movie 15" onclick="playMovie('movie15')">
+      <p class="movie-title" id="movie15">MONEY HEIST S05</p>
+    </div>
+    <div class="movie">
+      <img src="assets/poster6.jpg" alt="Movie 16" onclick="playMovie('movie16')">
+      <p class="movie-title" id="movie16">LOKI S01</p>
+    </div>
+  </div>
+
+  <div id="player">
+    <h2 id="playerTitle"></h2>
+    <video id="videoPlayer" controls>
+      <source id="videoSource" src="" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <div class="pagination">
+    <a href="page2.html">Next ➡</a>
+  </div>
+
+  <footer>
+    Contact: myemail@example.com
+  </footer>
+
+  <script>
+    const movieLinks = {
+      movie1: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279891/@SonyTamizh+-+Squid+Game+(2021)+S01+EP+(01-09)+-+HQ+HDRip+-+.mkv?hash=AgADex&m=1",
+      movie2: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279891/@SonyTamizh+-+Squid+Game+(2021)+S01+EP+(01-09)+-+HQ+HDRip+-+.mkv?hash=AgADex&m=1",
+      movie3: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279891/@SonyTamizh+-+Squid+Game+(2021)+S01+EP+(01-09)+-+HQ+HDRip+-+.mkv?hash=AgADex&m=1",
+      movie4: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279901/@SonyTamizh+-+Wednesday+(2022)+S01+EP+(01-08)+-+HQ+HDRip+-+[.mkv?hash=AgADLB&m=1",
+      movie5: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279901/@SonyTamizh+-+Wednesday+(2022)+S01+EP+(01-08)+-+HQ+HDRip+-+[.mkv?hash=AgADLB&m=1",
+      movie6: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279895/@nmmott+-+Moon.Knight.S01E01.720p.Tamil+Multi.HEVC.mkv?hash=AgADjw&m=1",
+      movie7: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279897/The+Boys+S02E08+Multi+Audio+720p+HDRip+@Links2U.mkv?hash=AgADTA&m=1",
+      movie8: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279897/The+Boys+S02E08+Multi+Audio+720p+HDRip+@Links2U.mkv?hash=AgADTA&m=1",
+      movie9: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279897/The+Boys+S02E08+Multi+Audio+720p+HDRip+@Links2U.mkv?hash=AgADTA&m=1",
+      movie10: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279897/The+Boys+S02E08+Multi+Audio+720p+HDRip+@Links2U.mkv?hash=AgADTA&m=1",
+      movie11: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279898/_Money_Heist_S02_COMBINED_720P_10bit_NF_WEB_DL_MULTI_Hindi_+_English.mkv?hash=AgADAg&m=1",
+      movie12: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279898/_Money_Heist_S02_COMBINED_720P_10bit_NF_WEB_DL_MULTI_Hindi_+_English.mkv?hash=AgADAg&m=1",
+      movie13: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279898/_Money_Heist_S02_COMBINED_720P_10bit_NF_WEB_DL_MULTI_Hindi_+_English.mkv?hash=AgADAg&m=1",
+      movie14: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279898/_Money_Heist_S02_COMBINED_720P_10bit_NF_WEB_DL_MULTI_Hindi_+_English.mkv?hash=AgADAg&m=1",
+      movie15: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279898/_Money_Heist_S02_COMBINED_720P_10bit_NF_WEB_DL_MULTI_Hindi_+_English.mkv?hash=AgADAg&m=1",
+      movie16: "https://file-streamx-3e0aea26ea99.herokuapp.com/1279892/Loki+(2021)+S01E01++720p+WEB-DL+Original+Audios+(+Tamil++Te.mkv?hash=AgADIw&m=1",
+    };
+
+    function playMovie(movieId) {
+      const url = movieLinks[movieId];
+      const title = document.getElementById(movieId).innerText;
+      if (url) {
+        document.getElementById("player").style.display = "block";
+        document.getElementById("playerTitle").innerText = title;
+        document.getElementById("videoSource").src = url;
+        document.getElementById("videoPlayer").load();
+        document.getElementById("videoPlayer").play();
+        window.scrollTo({ top: document.getElementById("player").offsetTop, behavior: 'smooth' });
+      } else {
+        alert("No link available for this movie.");
+      }
+    }
+
+    function searchMovies() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const movies = document.querySelectorAll(".movie");
+      movies.forEach(m => {
+        const title = m.querySelector(".movie-title").innerText.toLowerCase();
+        m.style.display = title.includes(input) ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
